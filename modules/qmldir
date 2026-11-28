@@ -1,0 +1,5 @@
+module qs.modules
+Slider 1.0 Slider.qml
+MprisModule 1.0 MprisModule.qml
+ProgressBar 1.0 ProgressBar.qml
+singleton Settings 1.0 ../Settings.qml
