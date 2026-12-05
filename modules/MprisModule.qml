@@ -18,8 +18,7 @@ Rectangle {
     implicitHeight: 20
     width: implicitWidth
     height: implicitHeight
-    radius: height / 2
-    color: Settings.hoverColor
+    color: "transparent"
     anchors.verticalCenter: parent.verticalCenter
     clip: true
 

@@ -2,13 +2,7 @@
 
 A custom desktop shell for [Hyprland](https://hypr.land), written entirely in [Quickshell](https://quickshell.org) with minimal dependencies.
 
-
-![Bar](images/bar.png)
-![Island Style Bar](images/islandBar.png)
-![Control Panel](images/controlPanel.png)
-![Launcher](images/launcher.png)
-![Power Menu](images/powerMenu.png)
-
+![Example](example-image.png)
 
 ## Features
 

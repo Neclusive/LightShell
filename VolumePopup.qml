@@ -90,7 +90,7 @@ PanelWindow {
                 // Volume Slider
                 RowLayout {
                     Layout.fillWidth: true
-                    spacing: 2
+                    spacing: 6
                     anchors.verticalCenter: parent.verticalCenter
 
                     Item {
