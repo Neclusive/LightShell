@@ -18,8 +18,8 @@ Rectangle {
     implicitHeight: 20
     width: implicitWidth
     height: implicitHeight
-    radius: Settings.disableCornerRounding ? 0 : height / 2
-    color: Qt.alpha(Settings.accentColor, 0.5)
+    radius: height / 2
+    color: Settings.hoverColor
     anchors.verticalCenter: parent.verticalCenter
     clip: true
 
@@ -101,8 +101,8 @@ Rectangle {
                     anchors.centerIn: parent
                     width: parent.width
                     height: 8
-                    color: Qt.alpha(Settings.accentColor, 0.5)
-                    radius: Settings.disableCornerRounding ? 0 : 4
+                    color: Settings.hoverColor
+                    radius: 4
 
                     Rectangle {
                         readonly property real prog: root.activePlayer && root.activePlayer.length > 0 
@@ -111,7 +111,7 @@ Rectangle {
                         width: parent.width * Math.max(0, Math.min(1, prog))
                         height: parent.height
                         color: Settings.accentColor
-                        radius: Settings.disableCornerRounding ? 0 : 4
+                        radius: 4
                     }
                 }
             }

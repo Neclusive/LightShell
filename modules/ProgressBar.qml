@@ -16,8 +16,8 @@ Item {
         id: track
 
         anchors.fill: parent
-        radius: Settings.disableCornerRounding ? 0 : height / 2
-        color: Qt.alpha(Settings.accentColor, 0.5)
+        radius: height / 2
+        color: Settings.hoverColor
         clip: true
 
         Rectangle {
@@ -25,7 +25,7 @@ Item {
 
             width: track.width * progressBar.progress
             height: parent.height
-            radius: Settings.disableCornerRounding ? 0 : parent.radius
+            radius: parent.radius
             color: Settings.accentColor
 
             Behavior on width {

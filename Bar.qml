@@ -63,7 +63,7 @@ Scope {
                     width: leftIslandContents.implicitWidth + 24
                     height: 22
                     color: Settings.islandMode ? Settings.bgColor : "transparent"
-                    radius: Settings.disableCornerRounding ? 0 : height / 2
+                    radius: height / 2
 
                     Row {
                         id: leftIslandContents
@@ -117,8 +117,8 @@ Scope {
 
                                         width: isActive ? 35 : 20
                                         height: isActive ? 12 : 10
-                                        radius: Settings.disableCornerRounding ? 0 : 6
-                                        color: isActive ? Settings.accentColor : Qt.alpha(Settings.accentColor, 0.5)
+                                        radius: 6
+                                        color: isActive ? Settings.accentColor : Settings.hoverColor
                                         anchors.verticalCenter: parent.verticalCenter
 
                                         Behavior on width { NumberAnimation { duration: Settings.animationDuration } }
@@ -163,8 +163,8 @@ Scope {
                     width: clockText.implicitWidth + 40
                     height: 29
                     color: Settings.islandMode ? Settings.bgColor : "transparent"
-                    bottomLeftRadius: Settings.disableCornerRounding ? 0 : 12
-                    bottomRightRadius: Settings.disableCornerRounding ? 0 : 12
+                    bottomLeftRadius: 12
+                    bottomRightRadius: 12
 
                     HoverHandler {
                         id: islandHover
@@ -213,7 +213,7 @@ Scope {
                     width: rightIslandContents.implicitWidth + 16
                     height: 22
                     color: Settings.islandMode ? Settings.bgColor : "transparent"
-                    radius: Settings.disableCornerRounding ? 0 : height / 2
+                    radius: height / 2
             
                     Row {
                         id: rightIslandContents

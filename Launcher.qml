@@ -63,8 +63,8 @@ Scope {
             height: island.shellState.launcherOpen ? 660 : 0
             color: Settings.bgColor
             clip: true
-            topLeftRadius: Settings.disableCornerRounding ? 0 : 22
-            topRightRadius: Settings.disableCornerRounding ? 0 : 22
+            topLeftRadius: 22
+            topRightRadius: 22
 
             Behavior on height {
                 NumberAnimation {
@@ -176,8 +176,8 @@ Scope {
                         font.pixelSize: 15
 
                         background: Rectangle {
-                            radius: Settings.disableCornerRounding ? 0 : 14
-                            color: Qt.alpha(Settings.accentColor, 0.25 )
+                            radius: 14
+                            color: Settings.surfaceColor
 
                             Text {
                                 anchors.left: parent.left
@@ -322,8 +322,8 @@ Scope {
                     Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
-                        radius: Settings.disableCornerRounding ? 0 : 16
-                        color: Qt.alpha(Settings.accentColor, 0.25)
+                        radius: 16
+                        color: Settings.surfaceColor
 
                     GridView {
                         id: appGrid
@@ -345,11 +345,11 @@ Scope {
                             padding: 7
 
                             background: Rectangle {
-                                radius: Settings.disableCornerRounding ? 0 : 12
+                                radius: 12
                                 color: appGrid.currentIndex === index
                                     ? Settings.accentColor
                                     : parent.hovered
-                                        ? Qt.alpha(Settings.accentColor, 0.5)
+                                        ? Settings.hoverColor
                                         : "transparent"
 
                                 Behavior on color {

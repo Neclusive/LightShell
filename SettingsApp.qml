@@ -44,31 +44,13 @@ FloatingWindow {
     property bool adding: false
     property string newType: "bool"
 
+    // Fixed look: the editor deliberately ignores the shell's theme values, so a bad
+    // color in Settings.qml can never make this window unreadable.
+    readonly property color bg: "#1c1d22"
+    readonly property color textCol: "#e8e9ed"
+    readonly property color accent: "#6c95e5"
     readonly property color errorColor: "#ff6b6b"
-
-    // The editor themes itself from the values being edited, so colour changes preview live.
-    readonly property color accent: { rev; return themeHex("accentColor", "#6c95e5"); }
-    readonly property color textCol: { rev; return themeHex("textColor", "#ffffff"); }
-    readonly property color bg: {
-        rev;
-        const e = lookup("bgColor");
-        if (e && e.mode === "literal" && validColor(e.val))
-            return e.val;
-        let f = 5;
-        if (e && e.mode === "expr") {
-            const m = /^Qt\.(darker|lighter)\(\s*accentColor\s*,\s*([\d.]+)\s*\)$/.exec(e.val.trim());
-            if (m && m[1] === "lighter")
-                return Qt.lighter(accent, Number(m[2]));
-            if (m)
-                f = Number(m[2]);
-        }
-        return Qt.darker(accent, f);
-    }
-    readonly property string fontFamily: {
-        rev;
-        const e = lookup("fontName");
-        return (e && e.mode === "literal" && e.val !== "") ? e.val : "sans-serif";
-    }
+    readonly property string fontFamily: "sans-serif"
 
     // ───────────────────────── Logic (pure helpers) ─────────────────────────
     // BEGIN LOGIC
@@ -278,11 +260,6 @@ FloatingWindow {
         return null;
     }
 
-    function themeHex(name, fallback) {
-        const e = lookup(name);
-        return (e && e.mode === "literal" && validColor(e.val)) ? e.val : fallback;
-    }
-
     function recount() {
         let d = 0, bad = 0;
         for (let i = 0; i < settingsModel.count; i++) {
@@ -388,15 +365,25 @@ import Quickshell
 QtObject {
 
     // --- Theme & Colors ---
-    property color accentColor: "#6c95e5"
-    property color textColor: "#fff"
-    // Set this as "Qt.darker(accentColor, 5)" to automatically derive color from accent
+    property color accentColor: "#4e6aa1"
+
+    // Panel / window background
     property color bgColor: Qt.darker(accentColor, 5)
+
+    // Cards, inputs and other raised areas on top of bgColor
+    property color surfaceColor: Qt.lighter(bgColor, 1.6)
+
+    // Hovered items, inactive buttons, separators
+    property color hoverColor: Qt.darker(accentColor, 1.8)
+
+    property color textColor: "#ffffff"
+
+    property color errorColor: "#ff4444"
+    property color errorSurfaceColor: Qt.darker(errorColor, 3)
 
     // --- General ---
     property int workspacesCount: 10
     property int animationDuration: 100
-    property bool disableCornerRounding: false
     property string wallpaper: ""
     property string backgroundsDirectory: Quickshell.env("HOME") + "/Pictures/Wallpapers"
     property string screenshotsDirectory: Quickshell.env("HOME") + "/Pictures/Screenshots"
@@ -418,7 +405,7 @@ QtObject {
     // Seconds of inactivity, 0 = disabled
     property int screenOffTime: 180
     property int lockScreenTime: 300
-    property int hibernateTime: 3600
+    property int suspendTime: 0
 }
 `
 

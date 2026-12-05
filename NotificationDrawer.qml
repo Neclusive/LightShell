@@ -120,8 +120,8 @@ PanelWindow {
         }
 
         width: popup.shellState.notificationMenuOpen ? 380 : 0
-        bottomLeftRadius: Settings.disableCornerRounding ? 0 : 22
-        topLeftRadius: Settings.disableCornerRounding ? 0 : 22
+        bottomLeftRadius: 22
+        topLeftRadius: 22
         color: Settings.bgColor
         clip: true
 
@@ -166,8 +166,8 @@ PanelWindow {
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: countText.implicitWidth + 14
                     implicitHeight: 20
-                    radius: Settings.disableCornerRounding ? 0 : 10
-                    color: Qt.alpha(Settings.accentColor, 0.5)
+                    radius: 10
+                    color: Settings.hoverColor
 
                     Text {
                         id: countText
@@ -187,11 +187,11 @@ PanelWindow {
                     Layout.alignment: Qt.AlignVCenter
                     implicitWidth: clearRow.implicitWidth + 24
                     implicitHeight: 32
-                    radius: Settings.disableCornerRounding ? 0 : 10
+                    radius: 10
                     opacity: popup.clearing ? 0.5 : 1
                     color: clearHover.containsMouse && !popup.clearing
                         ? Settings.accentColor
-                        : Qt.alpha(Settings.accentColor, 0.50)
+                        : Settings.hoverColor
 
                     Behavior on color {
                         ColorAnimation { duration: Settings.animationDuration }
@@ -238,15 +238,15 @@ PanelWindow {
             Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 2
-                color: Qt.alpha(Settings.accentColor, 0.5)
+                color: Settings.hoverColor
             }
 
             // --- Notification list ---
             Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: Settings.disableCornerRounding ? 0 : 18
-                color: Qt.alpha(Settings.accentColor, 0.2)
+                radius: 18
+                color: Settings.surfaceColor
 
                 // Empty state
                 ColumnLayout {
@@ -319,8 +319,8 @@ PanelWindow {
 
                         width: notifListView.width
                         implicitHeight: historyCardRow.implicitHeight + 24
-                        radius: Settings.disableCornerRounding ? 0 : 16
-                        color: Qt.alpha(Settings.accentColor, 0.2)
+                        radius: 16
+                        color: Settings.surfaceColor
                         clip: true
 
                         transform: Translate { x: historyCard.slideX }
@@ -366,8 +366,8 @@ PanelWindow {
                             Rectangle {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 4
-                                color: historyCard.modelData.urgency === 2 ? "#ff4444" : Settings.accentColor
-                                radius: Settings.disableCornerRounding ? 0 : 2
+                                color: historyCard.modelData.urgency === 2 ? Settings.errorColor : Settings.accentColor
+                                radius: 2
                             }
 
                             Image {
@@ -408,9 +408,9 @@ PanelWindow {
                                     Rectangle {
                                         Layout.preferredWidth: 22
                                         Layout.preferredHeight: 22
-                                        radius: Settings.disableCornerRounding ? 0 : 11
+                                        radius: 11
                                         color: closeArea.containsMouse
-                                            ? Qt.alpha(Settings.accentColor, 0.5)
+                                            ? Settings.hoverColor
                                             : "transparent"
 
                                         Text {
@@ -458,10 +458,10 @@ PanelWindow {
                                             required property var modelData
                                             width: actionText.implicitWidth + 18
                                             height: 26
-                                            radius: Settings.disableCornerRounding ? 0 : 8
+                                            radius: 8
                                             color: actionMouse.containsMouse
                                                 ? Settings.accentColor
-                                                : Qt.alpha(Settings.accentColor, 0.5)
+                                                : Settings.hoverColor
 
                                             Behavior on color {
                                                 ColorAnimation { duration: Settings.animationDuration }

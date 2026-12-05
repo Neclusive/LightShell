@@ -40,7 +40,8 @@ A custom desktop shell for [Hyprland](https://hypr.land), written entirely in [Q
 - A PAM service named `login` (present on practically every distro).
 - Fonts: **Material Symbols Rounded** (all icons).
 
-Install with: ```sudo pacman -S quickshell hyprland pipewire upower bluez networkmanager material-symbols-variable```
+Most of these will already be installed on a hyprland system except for Material Symbols.
+If they are not, install with: ```sudo pacman -S quickshell hyprland pipewire upower bluez networkmanager material-symbols-variable```
 
 **Optional**
 
@@ -50,7 +51,6 @@ Install with: ```sudo pacman -S quickshell hyprland pipewire upower bluez networ
 | `gsettings` | The Dark Mode tile (sets `org.gnome.desktop.interface color-scheme`). |
 
 Install with: ```sudo pacman -S brightnessctl gsettings```
-
 
 The screenshot tool, wallpaper picker, idle manager and settings editor need no extra programs.
 Screenshots are captured and cropped inside Quickshell itself.
@@ -65,56 +65,10 @@ qs # or: qs -c LightShell if you cloned into ~/.config/quickshell/LightShell
 
 To start it with your session, add `qs` to your Hyprland autostart.
 
-## Project layout
-
-```
-.
-├── shell.qml              Entry point: shared state, IPC handlers, instantiates everything
-├── Settings.qml           Singleton holding every user-facing setting
-├── Bar.qml                Top bar
-├── Launcher.qml           Application launcher and calculator
-├── ControlPanel.qml       Quick settings panel (Overview / Performance / Wallpaper)
-├── Notifications.qml      Toast popups
-├── NotificationDrawer.qml Notification history drawer
-├── Lockscreen.qml         Session lock and PAM login
-├── VolumePopup.qml        Volume overlay
-├── PowerPopup.qml         Power menu
-├── WifiMenu.qml           Wi-Fi window
-├── BluetoothMenu.qml      Bluetooth window
-├── Paper.qml              Wallpaper layer with crossfade
-├── ScreenshotTool.qml     Screenshot overlay and mode picker
-├── Idle.qml               Headless idle manager
-├── SettingsApp.qml        Standalone settings editor (runs on its own)
-└── modules/               Shared widgets (media module, progress bar, ...)
-```
-
 ## Configuration
 
-Everything configurable lives in **`Settings.qml`**. Edit the file by hand, or use the
+Everything configurable lives in **`Settings.qml`**. Generate it first using the
 [settings editor](#settings-editor).
-
-| Setting | Type | Default | Description |
-| --- | --- | --- | --- |
-| `accentColor` | color | `#6c95e5` | Main accent color. |
-| `textColor` | color | `#fff` | Text color. |
-| `bgColor` | color | `Qt.darker(accentColor, 5)` | Panel background. The default derives it from the accent. |
-| `workspacesCount` | int | `10` | Workspaces shown in the bar. |
-| `animationDuration` | int (ms) | `100` | Base duration for UI animations. |
-| `disableCornerRounding` | bool | `false` | Use square corners. |
-| `wallpaper` | string | | Path of the current wallpaper. |
-| `backgroundsDirectory` | string | | Folder the wallpaper picker lists. |
-| `screenshotsDirectory` | string | `~/Pictures/Screenshots` | Where screenshots are saved. **The folder must already exist.** |
-| `fontName` | string | `Adwaita` | UI font. |
-| `showBatteryPercentage` | bool | `true` | Show the battery percentage in the bar. |
-| `showLauncherIcon` | bool | `true` | Show the launcher button in the bar. |
-| `islandMode` | bool | `true` | Floating-island bar style. |
-| `timeFormat` / `dateFormat` | string | `h:mm AP` / `dddd, MMM d` | Clock formats ([Qt format strings](https://doc.qt.io/qt-6/qml-qtqml-date.html#format-strings)). |
-| `boldClock` | bool | `false` | Bold clock text. |
-| `notificationBorderRadius` | int (px) | `10` | Corner radius of notification toasts. |
-| `notificationTimeout` | int (ms) | `5000` | How long toasts stay on screen. |
-| `screenOffTime` | int (s) | `180` | Idle time before screens turn off. `0` disables. |
-| `lockScreenTime` | int (s) | `300` | Idle time before the session locks. `0` disables. |
-| `suspendTime` | int (s) | `3600` | Idle time before hibernating. `0` disables. |
 
 ## Usage
 
@@ -165,7 +119,6 @@ or use the shuffle button for a random one. The selection is stored in
 1. After `screenOffTime`: screens turn off and wake on any input.
 2. After `lockScreenTime`: the session locks.
 3. After `suspendTime`: the session locks (if it isn't already) and the machine suspends.
-
 
 ### Settings editor
 

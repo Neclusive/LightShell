@@ -149,8 +149,8 @@ Scope {
             height: island.shellState.controlPanelOpen ? controlPanelContent.implicitHeight + 32 : 0
             color: Settings.bgColor
             clip: true
-            topLeftRadius: Settings.disableCornerRounding ? 0 : 22
-            topRightRadius: Settings.disableCornerRounding ? 0 : 22
+            topLeftRadius: 22
+            topRightRadius: 22
 
             Behavior on height {
                 NumberAnimation {
@@ -271,8 +271,8 @@ Scope {
                     id: tabBar
                     Layout.fillWidth: true
                     Layout.preferredHeight: 44
-                    radius: Settings.disableCornerRounding ? 0 : 16
-                    color: Qt.alpha(Settings.accentColor, 0.2)
+                    radius: 16
+                    color: Settings.surfaceColor
 
                     readonly property var tabs: [
                         { icon: "dashboard",     label: "Overview"    },
@@ -285,7 +285,7 @@ Scope {
                         height: parent.height - 8
                         width: (tabBar.width - 8) / centerIsland.tabCount
                         x: 4 + island.currentTab * width
-                        radius: Settings.disableCornerRounding ? 0 : 12
+                        radius: 12
                         color: Settings.accentColor
 
                         Behavior on x {
@@ -359,8 +359,8 @@ Scope {
                         spacing: 14
 
                         Rectangle {
-                            radius: Settings.disableCornerRounding ? 0 : 16
-                            color: Qt.alpha(Settings.accentColor, 0.2)
+                            radius: 16
+                            color: Settings.surfaceColor
                             Layout.preferredWidth: 280
                             Layout.fillHeight: true
 
@@ -407,11 +407,11 @@ Scope {
                                         Layout.fillHeight: true
                                         Layout.preferredWidth: 1
                                         Layout.preferredHeight: 1
-                                        radius: Settings.disableCornerRounding ? 0 : 14
+                                        radius: 14
                                         color: active
                                             ? Settings.accentColor
                                             : tileArea.containsMouse
-                                                ? Qt.alpha(Settings.accentColor, 0.5)
+                                                ? Settings.hoverColor
                                                 : "transparent"
 
                                         Behavior on color {
@@ -469,8 +469,8 @@ Scope {
                             spacing: 14
                             // ═════════════ Controls (Volume, Brightness, Battery) ═════════════
                             Rectangle {
-                                radius: Settings.disableCornerRounding ? 0 : 16
-                                color: Qt.alpha(Settings.accentColor, 0.2)
+                                radius: 16
+                                color: Settings.surfaceColor
                                 Layout.fillWidth: true
                                 Layout.fillHeight: false
 
@@ -639,8 +639,8 @@ Scope {
                             // ═════════════ Media ═════════════
                             Rectangle {
                                 id: mediaTab
-                                radius: Settings.disableCornerRounding ? 0 : 16
-                                color: Qt.alpha(Settings.accentColor, 0.2)
+                                radius: 16
+                                color: Settings.surfaceColor
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
 
@@ -678,7 +678,7 @@ Scope {
 
                                 // Empty state
                                 Rectangle {
-                                    radius: Settings.disableCornerRounding ? 0 : 16
+                                    radius: 16
                                     color: "transparent"
                                     anchors.fill: parent
                                     visible: mediaTab.player === null
@@ -713,8 +713,8 @@ Scope {
                                 // Cover Art
                                 Rectangle {
                                     anchors.fill: parent
-                                    radius: Settings.disableCornerRounding ? 0 : 12
-                                    color: Qt.alpha(Settings.accentColor, 0.2)
+                                    radius: 12
+                                    color: "transparent"
                                     clip: true
                                     visible: mediaTab.player !== null
 
@@ -733,7 +733,7 @@ Scope {
 
                                     ClippingRectangle {
                                         anchors.fill: parent
-                                        radius: Settings.disableCornerRounding ? 0 : 12
+                                        radius: 12
                                         color: "transparent"
 
                                         Image {
@@ -746,7 +746,7 @@ Scope {
 
                                             Rectangle {
                                                 anchors.fill: parent
-                                                color: "#AA000000"
+                                                color: Qt.rgba(0, 0, 0, 0.5)
                                             }
                                         }
                                     }
@@ -825,13 +825,13 @@ Scope {
 
                                                     implicitWidth: primary ? 44 : 36
                                                     implicitHeight: implicitWidth
-                                                    radius: Settings.disableCornerRounding ? 0 : width / 3
+                                                    radius: width / 3
                                                     opacity: can ? 1 : 0.4
                                                     color: primary
                                                         ? Settings.accentColor
                                                         : mediaBtnArea.containsMouse
-                                                            ? Qt.alpha(Settings.accentColor, 1)
-                                                            : Qt.alpha(Settings.accentColor, 0.5)
+                                                            ? Settings.accentColor
+                                                            : Settings.hoverColor
 
                                                     Behavior on color {
                                                         ColorAnimation { duration: Settings.animationDuration }
@@ -931,8 +931,8 @@ Scope {
                                 Layout.fillWidth: true
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 1
-                                radius: Settings.disableCornerRounding ? 0 : 16
-                                color: Qt.alpha(Settings.accentColor, 0.2)
+                                radius: 16
+                                color: Settings.surfaceColor
 
                                 ColumnLayout {
                                     anchors.fill: parent
@@ -981,9 +981,11 @@ Scope {
                         }
                     }
 
-                                        // ═════════════ Wallpaper ═════════════
-                    Item {
+                    // ═════════════ Wallpaper ═════════════
+                    Rectangle {
                         id: wallpaperPage
+                        color: Settings.surfaceColor
+                        radius: 16
 
                         readonly property string stateFile:
                             Quickshell.env("HOME") + "/.local/state/quickshell/wallpaper"
@@ -1031,6 +1033,7 @@ Scope {
                             anchors.right: parent.right
                             height: 32
                             spacing: 10
+                            anchors.margins: 12
 
                             Text {
                                 Layout.fillWidth: true
@@ -1038,16 +1041,16 @@ Scope {
                                 elide: Text.ElideMiddle
                                 font.family: Settings.fontName
                                 font.pixelSize: 13
-                                color: Qt.alpha(Settings.textColor, 0.7)
+                                color: Settings.textColor
                             }
 
                             Rectangle {
                                 Layout.preferredWidth: 32
                                 Layout.preferredHeight: 32
-                                radius: Settings.disableCornerRounding ? 0 : 16
+                                radius: 16
                                 color: shuffleArea.containsMouse
-                                    ? Qt.alpha(Settings.accentColor, 0.5)
-                                    : Qt.alpha(Settings.accentColor, 0.25)
+                                    ? Settings.hoverColor
+                                    : Settings.surfaceColor
 
                                 Behavior on color {
                                     ColorAnimation { duration: Settings.animationDuration }
@@ -1083,6 +1086,7 @@ Scope {
                             anchors.left: parent.left
                             anchors.right: parent.right
                             anchors.bottom: parent.bottom
+                            anchors.margins: 8
 
                             clip: true
                             boundsBehavior: Flickable.StopAtBounds
@@ -1113,8 +1117,8 @@ Scope {
                                 ClippingRectangle {
                                     anchors.fill: parent
                                     anchors.margins: 4
-                                    radius: Settings.disableCornerRounding ? 0 : 12
-                                    color: Qt.alpha(Settings.accentColor, 0.2)
+                                    radius: 12
+                                    color: Settings.surfaceColor
                                     border.width: wallpaperCell.applied ? 3 : 0
                                     border.color: Settings.accentColor
 
@@ -1135,7 +1139,7 @@ Scope {
                                     // hover tint
                                     Rectangle {
                                         anchors.fill: parent
-                                        color: Qt.alpha(Settings.accentColor, 0.25)
+                                        color: Qt.alpha(Settings.hoverColor, 0.25)
                                         opacity: cellArea.containsMouse ? 1 : 0
 
                                         Behavior on opacity {
@@ -1149,7 +1153,7 @@ Scope {
                                         anchors.right: parent.right
                                         anchors.bottom: parent.bottom
                                         height: 22
-                                        color: Qt.alpha("#000000", 0.55)
+                                        color: Qt.rgba(0, 0, 0, 0.5)
                                         opacity: cellArea.containsMouse ? 1 : 0
 
                                         Behavior on opacity {
@@ -1204,7 +1208,7 @@ Scope {
                             text: "No images found in " + Settings.backgroundsDirectory
                             font.family: Settings.fontName
                             font.pixelSize: 14
-                            color: Qt.alpha(Settings.textColor, 0.6)
+                            color: Settings.textColor
                         }
                     }
                 }

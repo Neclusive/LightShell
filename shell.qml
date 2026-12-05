@@ -12,10 +12,6 @@ Scope {
     property bool screenshotToolOpen: false  
     property bool screenLocked: false
     property var appUsageCounts: ({})
-    property color bgColor: Settings.manualBgColor 
-        ? Settings.bgColor
-        : Qt.alpha(Qt.darker(Settings.accentColor, 8), 0.8)
-
  
     function toggleLauncher() {
         controlPanelOpen = false

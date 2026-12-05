@@ -61,8 +61,8 @@ PanelWindow {
         width: popup.shellState.powerMenuOpen ? 150 : 0
         height: 600
 
-        topLeftRadius: Settings.disableCornerRounding ? 0 : 22
-        bottomLeftRadius: Settings.disableCornerRounding ? 0 : 22
+        topLeftRadius: 22
+        bottomLeftRadius: 22
         color: Settings.bgColor
         clip: true
 
@@ -83,8 +83,8 @@ PanelWindow {
             Rectangle {
                 anchors.fill: parent
                 anchors.margins: 12
-                radius: Settings.disableCornerRounding ? 0 : 16
-                color: Qt.alpha(Settings.accentColor, 0.25)
+                radius: 16
+                color: Settings.surfaceColor
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -107,9 +107,9 @@ PanelWindow {
                             Layout.fillHeight: true
                             Layout.preferredHeight: 1
 
-                            radius: Settings.disableCornerRounding ? 0 : 14
+                            radius: 14
                             color: powerMouse.containsMouse
-                                ? Qt.alpha(Settings.accentColor, 0.5)
+                                ? Settings.hoverColor
                                 : "transparent"
 
                             Behavior on color {

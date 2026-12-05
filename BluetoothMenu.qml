@@ -52,7 +52,7 @@ FloatingWindow {
 
     property string statusText: ""
     property bool statusIsError: false
-    readonly property color errorColor: "#ff4444"
+    readonly property color errorColor: Settings.errorColor
 
     // ───────────────────────── Helpers ─────────────────────────
 
@@ -323,13 +323,13 @@ FloatingWindow {
                     Rectangle {
                         Layout.preferredWidth: 34
                         Layout.preferredHeight: 34
-                        radius: Settings.disableCornerRounding ? 0 : 12
+                        radius: 12
                         opacity: root.adapterEnabled ? 1 : 0
                         color: root.discovering
                             ? Settings.accentColor
                             : scanArea.containsMouse
                                 ? Settings.accentColor
-                                : Qt.alpha(Settings.accentColor, 0.5)
+                                : Settings.hoverColor
 
                         Behavior on color {
                             ColorAnimation { duration: Settings.animationDuration }
@@ -361,11 +361,11 @@ FloatingWindow {
                     Rectangle {
                         Layout.preferredWidth: 48
                         Layout.preferredHeight: 28
-                        radius: Settings.disableCornerRounding ? 0 : 14
+                        radius: 14
                         opacity: root.adapter ? 1 : 0.4
                         color: root.adapterEnabled
                             ? Settings.accentColor
-                            : Qt.alpha(Settings.accentColor, 0.2)
+                            : Settings.surfaceColor
 
                         Behavior on color {
                             ColorAnimation { duration: Settings.animationDuration }
@@ -374,7 +374,7 @@ FloatingWindow {
                         Rectangle {
                             width: 22
                             height: 22
-                            radius: Settings.disableCornerRounding ? 0 : 11
+                            radius: 11
                             anchors.verticalCenter: parent.verticalCenter
                             x: root.adapterEnabled ? parent.width - width - 3 : 3
                             color: Settings.textColor
@@ -399,7 +399,7 @@ FloatingWindow {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.preferredHeight: 2
-                    color: Qt.alpha(Settings.accentColor, 0.5)
+                    color: Settings.hoverColor
                 }
 
                 // ── Search ──
@@ -427,8 +427,8 @@ FloatingWindow {
                     }
 
                     background: Rectangle {
-                        radius: Settings.disableCornerRounding ? 0 : 14
-                        color: Qt.alpha(Settings.accentColor, 0.5)
+                        radius: 14
+                        color: Settings.hoverColor
 
                         Text {
                             text: "search"
@@ -449,8 +449,8 @@ FloatingWindow {
                 Rectangle {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    radius: Settings.disableCornerRounding ? 0 : 16
-                    color: Qt.alpha(Settings.accentColor, 0.2)
+                    radius: 16
+                    color: Settings.surfaceColor
 
                     // One delegate shared by both sections
                     Component {
@@ -479,12 +479,12 @@ FloatingWindow {
 
                             width: col.width
                             height: rowCol.implicitHeight
-                            radius: Settings.disableCornerRounding ? 0 : 12
+                            radius: 12
                             clip: true
                             color: dev.connected
                                 ? Settings.accentColor
                                 : (expanded || headerArea.containsMouse)
-                                    ? Qt.alpha(Settings.accentColor, 0.50)
+                                    ? Settings.hoverColor
                                     : "transparent"
 
                             Behavior on color {
@@ -602,9 +602,9 @@ FloatingWindow {
                                             Layout.preferredWidth: 30
                                             Layout.preferredHeight: 30
                                             Layout.alignment: Qt.AlignVCenter
-                                            radius: Settings.disableCornerRounding ? 0 : 15
+                                            radius: 15
                                             color: moreArea.containsMouse
-                                                ? Qt.alpha(Settings.accentColor, 0.5)
+                                                ? Settings.hoverColor
                                                 : "transparent"
 
                                             Text {
@@ -647,10 +647,10 @@ FloatingWindow {
 
                                             Layout.preferredWidth: 100
                                             Layout.preferredHeight: 34
-                                            radius: Settings.disableCornerRounding ? 0 : 10
+                                            radius: 10
                                             color: actionArea.containsMouse
                                                 ? Settings.accentColor
-                                                : Qt.alpha(Settings.accentColor, 0.5)
+                                                : Settings.hoverColor
 
                                             Behavior on color {
                                                 ColorAnimation { duration: Settings.animationDuration }
@@ -830,10 +830,10 @@ FloatingWindow {
                             Layout.alignment: Qt.AlignHCenter
                             Layout.preferredWidth: 110
                             Layout.preferredHeight: 36
-                            radius: Settings.disableCornerRounding ? 0 : 12
+                            radius: 12
                             color: turnOnArea.containsMouse
                                 ? Settings.accentColor
-                                : Qt.alpha(Settings.accentColor, 0.5)
+                                : Settings.hoverColor
 
                             Text {
                                 anchors.centerIn: parent
@@ -859,10 +859,10 @@ FloatingWindow {
                     visible: root.statusText !== ""
                     Layout.fillWidth: true
                     Layout.preferredHeight: 38
-                    radius: Settings.disableCornerRounding ? 0 : 12
+                    radius: 12
                     color: root.statusIsError
-                        ? Qt.alpha(root.errorColor, 0.25)
-                        : Qt.alpha(Settings.accentColor, 0.5)
+                        ? Settings.errorSurfaceColor
+                        : Settings.hoverColor
 
                     RowLayout {
                         anchors.fill: parent
@@ -900,13 +900,13 @@ FloatingWindow {
                     Rectangle {
                         Layout.preferredWidth: unnamedRow.implicitWidth + 24
                         Layout.preferredHeight: 34
-                        radius: Settings.disableCornerRounding ? 0 : 12
+                        radius: 12
                         opacity: root.adapterEnabled ? 1 : 0.4
                         color: root.showUnnamed
                             ? Settings.accentColor
                             : unnamedArea.containsMouse
                                 ? Settings.accentColor
-                                : Qt.alpha(Settings.accentColor, 0.5)
+                                : Settings.hoverColor
 
                         Behavior on color {
                             ColorAnimation { duration: Settings.animationDuration }

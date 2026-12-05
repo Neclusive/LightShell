@@ -275,25 +275,25 @@ Scope {
                         x: 0; y: 0
                         width: parent.width
                         height: win.sel.y
-                        color: Qt.rgba(0, 0, 0, 0.45)
+                        color: Qt.rgba(0, 0, 0, 0.5)
                     }
                     Rectangle {
                         x: 0; y: win.sel.y + win.sel.height
                         width: parent.width
                         height: parent.height - (win.sel.y + win.sel.height)
-                        color: Qt.rgba(0, 0, 0, 0.45)
+                        color: Qt.rgba(0, 0, 0, 0.5)
                     }
                     Rectangle {
                         x: 0; y: win.sel.y
                         width: win.sel.x
                         height: win.sel.height
-                        color: Qt.rgba(0, 0, 0, 0.45)
+                        color: Qt.rgba(0, 0, 0, 0.5)
                     }
                     Rectangle {
                         x: win.sel.x + win.sel.width; y: win.sel.y
                         width: parent.width - (win.sel.x + win.sel.width)
                         height: win.sel.height
-                        color: Qt.rgba(0, 0, 0, 0.45)
+                        color: Qt.rgba(0, 0, 0, 0.5)
                     }
 
                     Rectangle {
@@ -413,7 +413,7 @@ Scope {
         color: "transparent"
 
         WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.namespace: "quickshell-screenshot-toast"
+        WlrLayershell.namespace: "quickshell-screenshot"
         WlrLayershell.exclusionMode: ExclusionMode.Ignore
 
         Rectangle {
@@ -433,7 +433,7 @@ Scope {
                     Layout.preferredWidth: 96
                     Layout.preferredHeight: 54
                     radius: 8
-                    color: Qt.alpha(Settings.accentColor, 0.25)
+                    color: Settings.surfaceColor
 
                     Image {
                         anchors.fill: parent
@@ -535,7 +535,7 @@ Scope {
                     anchors.fill: parent
                     anchors.margins: 12
                     radius: 16
-                    color: Qt.alpha(Settings.accentColor, 0.25)
+                    color: Settings.surfaceColor
 
                     ColumnLayout {
                         anchors.fill: parent
@@ -565,7 +565,7 @@ Scope {
 
                                     radius: 14
                                     color: modeArea.containsMouse
-                                        ? Qt.alpha(Settings.accentColor, 0.5)
+                                        ? Settings.hoverColor
                                         : "transparent"
 
                                     Behavior on color {
@@ -651,7 +651,7 @@ Scope {
                                     color: selected
                                         ? Settings.accentColor
                                         : chipArea.containsMouse
-                                            ? Qt.alpha(Settings.accentColor, 0.5)
+                                            ? Settings.hoverColor
                                             : "transparent"
 
                                     Behavior on color {

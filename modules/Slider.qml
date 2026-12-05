@@ -26,13 +26,13 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
 
         height: 20
-        radius: Settings.disableCornerRounding ? 0 : 10
-        color: Qt.alpha(Settings.accentColor, 0.5)
+        radius: 10
+        color: Settings.hoverColor
 
         Rectangle {
             id: filledTrack
             height: parent.height
-            radius: Settings.disableCornerRounding ? 0 : parent.radius
+            radius: parent.radius
             width: slider.minWidth
                    + slider.displayValue * (track.width - slider.minWidth)
             color: Settings.accentColor
@@ -43,8 +43,8 @@ Item {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.height * 0.5
             height: parent.height * 0.5
-            radius: Settings.disableCornerRounding ? 0 : width / 2
-            color: Settings.bgColor
+            radius: width / 2
+            color: Settings.hoverColor
             x: Math.max(
                    4,
                    Math.min(

@@ -21,7 +21,7 @@ Scope {
     IdleMonitor {
         timeout: Settings.screenOffTime
         enabled: Settings.screenOffTime > 0
-        respectInhibitors: true
+        respectInhibitors: screenLocked ? false : true
 
         onIsIdleChanged: Hyprland.dispatch(
             isIdle ? root.dpmsOffCommand : root.dpmsOnCommand)

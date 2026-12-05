@@ -85,7 +85,7 @@ Scope {
                     
                         Layout.fillWidth: true
                         implicitHeight: cardRow.implicitHeight + 24
-                        radius: Settings.disableCornerRounding ? 0 : 16
+                        radius: 16
 
                         color: Settings.bgColor
                         clip: true
@@ -95,7 +95,7 @@ Scope {
                         // Same translucent card tint as the rest of the theme
                         Rectangle {
                             anchors.fill: parent
-                            radius: Settings.disableCornerRounding ? 0 : parent.radius
+                            radius: parent.radius
                             color: Settings.bgColor
                         }
 
@@ -128,8 +128,8 @@ Scope {
                             Rectangle {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 4
-                                color: notifCard.modelData.urgency === 2 ? "#ff4444" : Settings.accentColor
-                                radius: Settings.disableCornerRounding ? 0 : 2
+                                color: notifCard.modelData.urgency === 2 ? Settings.errorColor : Settings.accentColor
+                                radius: 2
                             }
 
                             Image {
@@ -173,9 +173,9 @@ Scope {
                                     Rectangle {
                                         Layout.preferredWidth: 22
                                         Layout.preferredHeight: 22
-                                        radius: Settings.disableCornerRounding ? 0 : 11
+                                        radius: 11
                                         color: closeArea.containsMouse
-                                            ? Qt.alpha(Settings.accentColor, 0.5)
+                                            ? Settings.hoverColor
                                             : "transparent"
                                         Layout.alignment: Qt.AlignVCenter
                     
@@ -226,8 +226,8 @@ Scope {
                                             height: 26
                                             color: actionMouse.containsMouse
                                                 ? Settings.accentColor
-                                                : Qt.alpha(Settings.accentColor, 0.5)
-                                            radius: Settings.disableCornerRounding ? 0 : 8
+                                                : Settings.hoverColor
+                                            radius: 8
 
                                             Behavior on color {
                                                 ColorAnimation { duration: Settings.animationDuration }

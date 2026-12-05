@@ -63,8 +63,8 @@ PanelWindow {
             horizontalCenter: parent.horizontalCenter
         }
 
-        topLeftRadius: Settings.disableCornerRounding ? 0 :18
-        topRightRadius: Settings.disableCornerRounding ? 0 :18
+        topLeftRadius:18
+        topRightRadius:18
         color: Settings.bgColor
         clip: true
 

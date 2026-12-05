@@ -63,7 +63,7 @@ Scope {
 
                         Rectangle {
                             anchors.fill: parent
-                            color: "#80000000"
+                            color: Qt.rgba(0, 0, 0, 0.5)
                         }
 
                         Column {
@@ -107,10 +107,10 @@ Scope {
 
                                 background: Rectangle {
                                     color: Settings.bgColor
-                                    radius: Settings.disableCornerRounding ? 0 : 20
+                                    radius: 20
                                     border.width: 2
                                     border.color: root.authFailed
-                                        ? "#ff4444"
+                                        ? Settings.errorColor
                                         : "transparent"
 
                                     Behavior on color {
