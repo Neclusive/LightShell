@@ -138,107 +138,110 @@ PanelWindow {
             spacing: 12
 
             // --- Header: Title & Clear All ---
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 10
-
-                Text {
-                    text: "notifications"
-                    color: Settings.textColor
-                    font.pixelSize: 22
-                    font.family: "Material Symbols Rounded"
-                    font.features: ({"liga": true})
-                    renderType: Text.NativeRendering
-                    font.variableAxes: ({"FILL": 1, "GRAD": 200})
-                    Layout.alignment: Qt.AlignVCenter
-                }
-
-                Text {
-                    text: "Notifications"
-                    color: Settings.textColor
-                    font.family: Settings.fontName
-                    font.pixelSize: 16
-                    Layout.alignment: Qt.AlignVCenter
-                }
-
-                Rectangle {
-                    visible: server.trackedNotifications.values.length > 0
-                    Layout.alignment: Qt.AlignVCenter
-                    implicitWidth: countText.implicitWidth + 14
-                    implicitHeight: 20
-                    radius: 10
-                    color: Settings.hoverColor
-
-                    Text {
-                        id: countText
-                        anchors.centerIn: parent
-                        text: server.trackedNotifications.values.length
-                        color: Settings.textColor
-                        font.family: Settings.fontName
-                        font.pixelSize: 12
-                    }
-                }
-
-                Item { Layout.fillWidth: true }
-
-                Rectangle {
-                    id: clearButton
-                    visible: server.trackedNotifications.values.length > 0
-                    Layout.alignment: Qt.AlignVCenter
-                    implicitWidth: clearRow.implicitWidth + 24
-                    implicitHeight: 32
-                    radius: 10
-                    opacity: popup.clearing ? 0.5 : 1
-                    color: clearHover.containsMouse && !popup.clearing
-                        ? Settings.accentColor
-                        : Settings.hoverColor
-
-                    Behavior on color {
-                        ColorAnimation { duration: Settings.animationDuration }
-                    }
-
-                    Row {
-                        id: clearRow
-                        anchors.centerIn: parent
-                        spacing: 6
-
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: "clear_all"
-                            color: Settings.textColor
-                            font.pixelSize: 18
-                            font.family: "Material Symbols Rounded"
-                            font.features: ({"liga": true})
-                            renderType: Text.NativeRendering
-                            font.variableAxes: ({"FILL": 0, "GRAD": 200})
-                        }
-
-                        Text {
-                            anchors.verticalCenter: parent.verticalCenter
-                            text: "Clear all"
-                            color: Settings.textColor
-                            font.family: Settings.fontName
-                            font.pixelSize: 13
-                        }
-                    }
-
-                    MouseArea {
-                        id: clearHover
-                        anchors.fill: parent
-                        hoverEnabled: true
-                        cursorShape: Qt.PointingHandCursor
-                        onClicked: {
-                            if (!popup.clearing)
-                                popup.clearing = true;
-                        }
-                    }
-                }
-            }
-
             Rectangle {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 2
-                color: Settings.hoverColor
+                implicitHeight: headerRow.implicitHeight + 24
+                radius: 18
+                color: Settings.surfaceColor
+
+                RowLayout {
+                    id: headerRow
+                    anchors.fill: parent
+                    anchors.margins: 12
+                    spacing: 10
+
+                    Text {
+                        text: "notifications"
+                        color: Settings.textColor
+                        font.pixelSize: 22
+                        font.family: "Material Symbols Rounded"
+                        font.features: ({"liga": true})
+                        renderType: Text.NativeRendering
+                        font.variableAxes: ({"FILL": 1, "GRAD": 200})
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    Text {
+                        text: "Notifications"
+                        color: Settings.textColor
+                        font.family: Settings.fontName
+                        font.pixelSize: 16
+                        Layout.alignment: Qt.AlignVCenter
+                    }
+
+                    Rectangle {
+                        visible: server.trackedNotifications.values.length > 0
+                        Layout.alignment: Qt.AlignVCenter
+                        implicitWidth: countText.implicitWidth + 14
+                        implicitHeight: 20
+                        radius: 10
+                        color: Settings.hoverColor
+
+                        Text {
+                            id: countText
+                            anchors.centerIn: parent
+                            text: server.trackedNotifications.values.length
+                            color: Settings.textColor
+                            font.family: Settings.fontName
+                            font.pixelSize: 12
+                        }
+                    }
+
+                    Item { Layout.fillWidth: true }
+
+                    Rectangle {
+                        id: clearButton
+                        visible: server.trackedNotifications.values.length > 0
+                        Layout.alignment: Qt.AlignVCenter
+                        implicitWidth: clearRow.implicitWidth + 24
+                        implicitHeight: 32
+                        radius: 10
+                        opacity: popup.clearing ? 0.5 : 1
+                        color: clearHover.containsMouse && !popup.clearing
+                            ? Settings.accentColor
+                            : Settings.hoverColor
+
+                        Behavior on color {
+                            ColorAnimation { duration: Settings.animationDuration }
+                        }
+
+                        Row {
+                            id: clearRow
+                            anchors.centerIn: parent
+                            spacing: 6
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: "clear_all"
+                                color: Settings.textColor
+                                font.pixelSize: 18
+                                font.family: "Material Symbols Rounded"
+                                font.features: ({"liga": true})
+                                renderType: Text.NativeRendering
+                                font.variableAxes: ({"FILL": 0, "GRAD": 200})
+                            }
+
+                            Text {
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: "Clear all"
+                                color: Settings.textColor
+                                font.family: Settings.fontName
+                                font.pixelSize: 13
+                            }
+                        }
+
+                        MouseArea {
+                            id: clearHover
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: {
+                                if (!popup.clearing)
+                                    popup.clearing = true;
+                            }
+                        }
+                    }
+                }
             }
 
             // --- Notification list ---

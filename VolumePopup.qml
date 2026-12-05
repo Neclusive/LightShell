@@ -63,8 +63,8 @@ PanelWindow {
             horizontalCenter: parent.horizontalCenter
         }
 
-        topLeftRadius:18
-        topRightRadius:18
+        topLeftRadius: 18
+        topRightRadius: 18
         color: Settings.bgColor
         clip: true
 
@@ -75,57 +75,66 @@ PanelWindow {
             }
         }
 
-        ColumnLayout {
+        Rectangle {
             anchors.fill: parent
-            anchors.margins: 10
-            spacing: 10
+            anchors.margins: 4
+            
+            color: Settings.surfaceColor
+            radius: height/2
+            
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: 10
+                spacing: 10
 
-            // Volume Slider
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 2
-
-                Item {
-                    width: 20
-
-                    Text {
-                        anchors.verticalCenter: parent.verticalCenter
-                        text: popup.audio?.muted ? "volume_off"
-                                    : popup.audio?.volume <= 0 ? "volume_mute"
-                                    : popup.audio?.volume < 0.5 ? "volume_down"
-                                    : "volume_up"
-                        color: Settings.textColor
-                        font.pixelSize: 16
-                        font.family: "Material Symbols Rounded"
-                        font.features: {"liga": true}
-                        renderType: Text.NativeRendering
-                        font.variableAxes: ({
-                            "FILL": 1,
-                            "GRAD": 100
-                        })
-                    }
-                }
-
-                ProgressBar {
-                    implicitHeight: 12
+                // Volume Slider
+                RowLayout {
                     Layout.fillWidth: true
-                    readonly property var sink: Pipewire.defaultAudioSink
-                    value: sink && sink.audio ? sink.audio.volume : 0.5
-                }
+                    spacing: 2
+                    anchors.verticalCenter: parent.verticalCenter
 
-                Item {
-                    width: 40
+                    Item {
+                        width: 20
 
-                    Text {
-                        anchors.right: parent.right
-                        anchors.verticalCenter: parent.verticalCenter
+                        Text {
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: popup.audio?.muted ? "volume_off"
+                                        : popup.audio?.volume <= 0 ? "volume_mute"
+                                        : popup.audio?.volume < 0.5 ? "volume_down"
+                                        : "volume_up"
+                            color: Settings.textColor
+                            font.pixelSize: 16
+                            font.family: "Material Symbols Rounded"
+                            font.features: {"liga": true}
+                            renderType: Text.NativeRendering
+                            font.variableAxes: ({
+                                "FILL": 1,
+                                "GRAD": 100
+                            })
+                        }
+                    }
+
+                    ProgressBar {
+                        implicitHeight: 12
+                        Layout.fillWidth: true
                         readonly property var sink: Pipewire.defaultAudioSink
-                        text: sink && sink.audio
-                            ? Math.round(sink.audio.volume * 100) + "%"
-                            : "50%"
-                        color: Settings.textColor
-                        font.family: Settings.fontName
-                        font.pixelSize: 14
+                        value: sink && sink.audio ? sink.audio.volume : 0.5
+                    }
+
+                    Item {
+                        width: 40
+
+                        Text {
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            readonly property var sink: Pipewire.defaultAudioSink
+                            text: sink && sink.audio
+                                ? Math.round(sink.audio.volume * 100) + "%"
+                                : "50%"
+                            color: Settings.textColor
+                            font.family: Settings.fontName
+                            font.pixelSize: 14
+                        }
                     }
                 }
             }
